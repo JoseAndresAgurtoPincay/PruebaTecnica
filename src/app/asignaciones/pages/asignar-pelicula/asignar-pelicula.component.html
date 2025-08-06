@@ -1,0 +1,71 @@
+<div class="contenedor-asignacion">
+    <h2 class="titulo-pagina">Asignar Películas a Salas</h2>
+
+    <form [formGroup]="formularioAsignacion" (ngSubmit)="guardarAsignacion()" class="formulario-asignacion">
+
+        <mat-form-field appearance="fill" class="campo-formulario">
+        <mat-label>Seleccionar Sala</mat-label>
+        <mat-select formControlName="idSala" (selectionChange)="onSeleccionarSala()">
+            <mat-option *ngFor="let sala of listaSalas" [value]="sala.id_sala">
+            {{ sala.nombre }}
+            </mat-option>
+        </mat-select>
+        <mat-error *ngIf="formularioAsignacion.get('idSala')?.hasError('required')">
+            La sala es obligatoria.
+        </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="campo-formulario">
+        <mat-label>Seleccionar Película</mat-label>
+        <mat-select formControlName="idPelicula">
+            <mat-option *ngFor="let peli of listaPeliculas" [value]="peli.id_pelicula">
+            {{ peli.nombre }}
+            </mat-option>
+        </mat-select>
+        <mat-error *ngIf="formularioAsignacion.get('idPelicula')?.hasError('required')">
+            La película es obligatoria.
+        </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="campo-formulario">
+        <mat-label>Fecha de Publicación</mat-label>
+        <input matInput type="date" formControlName="fechaPublicacion" />
+        <mat-error *ngIf="formularioAsignacion.get('fechaPublicacion')?.hasError('required')">
+            La fecha de publicación es obligatoria.
+        </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="campo-formulario">
+        <mat-label>Fecha de Fin</mat-label>
+        <input matInput type="date" formControlName="fechaFin" />
+        <mat-error *ngIf="formularioAsignacion.get('fechaFin')?.hasError('required')">
+            La fecha de fin es obligatoria.
+        </mat-error>
+        </mat-form-field>
+
+        <div *ngIf="formularioAsignacion.hasError('fechasInvalidas')" class="error-fecha">
+        La fecha de fin no puede ser anterior a la fecha de publicación.
+        </div>
+
+        <div class="botones-formulario">
+        <button mat-raised-button color="primary" type="submit" [disabled]="formularioAsignacion.invalid">
+            Asignar Película
+        </button>
+        <button mat-raised-button color="warn" type="button" (click)="cancelar()">
+            Cancelar
+        </button>
+        </div>
+    </form>
+
+    <div *ngIf="salaSeleccionada" class="info-sala">
+        <h3>Películas asignadas a la sala: {{ salaSeleccionada.nombre }}</h3>
+
+        <p class="estado-sala">{{ mensajeEstadoSala }}</p>
+
+        <ul class="lista-peliculas-asignadas">
+        <li *ngFor="let peli of peliculasAsignadasSala">
+            {{ peli.nombre }} - {{ peli.duracion }}
+        </li>
+        </ul>
+    </div>
+</div>

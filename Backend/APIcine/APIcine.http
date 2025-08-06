@@ -1,0 +1,6 @@
+@APIcine_HostAddress = http://localhost:5008
+
+GET {{APIcine_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

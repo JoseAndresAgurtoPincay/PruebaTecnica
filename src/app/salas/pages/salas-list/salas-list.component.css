@@ -1,0 +1,86 @@
+.contenedor-listado-salas {
+    margin: 25px auto;
+    max-width: 900px;
+    padding: 0 20px;
+}
+
+.titulo-seccion-salas {
+    font-weight: 700;
+    font-size: 28px;
+    margin-bottom: 15px;
+    color: #2c3e50;
+}
+
+.contenedor-busqueda-salas {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.campo-busqueda-salas {
+    flex: 1;
+}
+
+.barra-superior-salas {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 15px;
+}
+
+.tabla-salas {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #fafafa;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+}
+
+.tabla-salas th,
+.tabla-salas td {
+    border: 1px solid #ddd;
+    padding: 10px 15px;
+    text-align: left;
+}
+
+.tabla-salas th {
+    background-color: #2980b9;
+    color: white;
+    font-weight: 600;
+}
+
+.celda-nombre-sala {
+    font-weight: 600;
+    color: #34495e;
+}
+
+.celda-estado-sala {
+    color: #7f8c8d;
+}
+
+.celda-acciones-sala button {
+    margin-right: 10px;
+    padding: 5px 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+}
+
+.btn-editar-sala {
+    background-color: #27ae60;
+    color: white;
+}
+
+.btn-editar-sala:hover {
+    background-color: #219150;
+}
+
+.btn-eliminar-sala {
+    background-color: #c0392b;
+    color: white;
+}
+
+.btn-eliminar-sala:hover {
+    background-color: #992d22;
+}

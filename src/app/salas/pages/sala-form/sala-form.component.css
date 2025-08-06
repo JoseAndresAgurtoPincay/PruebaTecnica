@@ -1,0 +1,18 @@
+.contenedor-form-sala {
+    max-width: 500px;
+    margin: 40px auto;
+    padding: 20px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.campo-sala {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.acciones-sala {
+    display: flex;
+    justify-content: space-between;
+}

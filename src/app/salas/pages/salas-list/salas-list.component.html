@@ -1,0 +1,39 @@
+<div class="contenedor-listado-salas">
+    <h2 class="titulo-seccion-salas">Listado de Salas</h2>
+
+    <div class="contenedor-busqueda-salas">
+        <mat-form-field appearance="fill" class="campo-busqueda-salas">
+        <mat-label>Buscar por nombre de sala</mat-label>
+        <input matInput [(ngModel)]="nombreBusqueda" placeholder="Nombre de sala" />
+        </mat-form-field>
+
+        <button mat-raised-button color="primary" (click)="buscarSala()">Buscar</button>
+    </div>
+
+    <div class="barra-superior-salas">
+        <button mat-raised-button color="primary" (click)="crearSala()">Agregar Sala</button>
+    </div>
+
+    <table class="tabla-salas">
+        <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr *ngFor="let sala of listaSalas">
+            <td class="celda-nombre-sala">{{ sala.nombre }}</td>
+            <td class="celda-estado-sala">
+            {{ sala.estado ? 'Disponible' : 'No disponible' }}
+            </td>
+            <td class="celda-acciones-sala">
+            <button class="btn-editar-sala" (click)="editarSala(sala.id_sala)">Editar</button>
+            <button class="btn-eliminar-sala" (click)="eliminarSala(sala.id_sala)">Eliminar</button>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+

@@ -1,0 +1,27 @@
+.panel-dashboard {
+    padding: 24px;
+}
+
+.titulo-principal {
+    font-size: 26px;
+    margin-bottom: 25px;
+    font-weight: 600;
+}
+
+.grid-indicadores {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+}
+
+.card-indicador {
+    padding: 16px;
+    text-align: center;
+}
+
+.numero-indicador {
+    font-size: 30px;
+    font-weight: bold;
+    color: #1976d2;
+    margin-top: 12px;
+}

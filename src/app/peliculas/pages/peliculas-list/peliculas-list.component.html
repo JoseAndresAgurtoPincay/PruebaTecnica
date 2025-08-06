@@ -1,0 +1,36 @@
+<div class="contenedor-listado">
+    <h2 class="titulo-pagina">Listado de Películas</h2>
+
+    <div class="contenedor-busqueda">
+    <mat-form-field appearance="fill" class="campo-busqueda">
+        <mat-label>Buscar por nombre:</mat-label>
+        <input matInput placeholder="Nombre aquí" [(ngModel)]="nombreBuscar" />
+    </mat-form-field>
+
+    <button mat-raised-button color="primary" (click)="buscarPelicula()">Buscar</button>
+    </div>
+    
+    <div class="barra">
+        <button mat-raised-button color="primary" (click)="crearPelicula()">Agregar Película</button>
+    </div>
+
+    <table class="tabla-peliculas">
+        <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Duración</th>
+            <th>Acciones</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr *ngFor="let peli of listaPeliculas">
+            <td class="celda-nombre">{{ peli.nombre }}</td>
+            <td class="celda-duracion">{{ peli.duracion }}</td>
+            <td class="celda-acciones">
+            <button class="btn-editar" (click)="editarPelicula(peli.id_pelicula)">Editar</button>
+            <button class="btn-eliminar" (click)="eliminarPelicula(peli.id_pelicula)">Eliminar</button>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>

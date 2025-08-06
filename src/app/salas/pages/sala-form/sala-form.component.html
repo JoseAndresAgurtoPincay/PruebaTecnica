@@ -1,0 +1,28 @@
+<div class="contenedor-form-sala">
+    <h2>{{ esEdicion ? 'Editar Sala' : 'Registrar Sala' }}</h2>
+
+    <form [formGroup]="formularioSala" (ngSubmit)="guardar()">
+        <mat-form-field appearance="fill" class="campo-sala">
+        <mat-label>Nombre de la sala</mat-label>
+        <input matInput formControlName="nombre" />
+        <mat-error *ngIf="formularioSala.get('nombre')?.invalid">
+            El nombre es obligatorio.
+        </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="campo-sala">
+        <mat-label>Estado</mat-label>
+        <mat-select formControlName="estado">
+            <mat-option [value]="true">Disponible</mat-option>
+            <mat-option [value]="false">No disponible</mat-option>
+        </mat-select>
+        </mat-form-field>
+
+        <div class="acciones-sala">
+        <button mat-raised-button color="primary" type="submit">
+            {{ esEdicion ? 'Actualizar' : 'Guardar' }}
+        </button>
+        <button mat-raised-button color="warn" type="button" (click)="cancelar()">Cancelar</button>
+        </div>
+    </form>
+</div>

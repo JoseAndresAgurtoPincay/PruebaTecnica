@@ -1,0 +1,42 @@
+<mat-sidenav-container class="sidenav-container">
+    <mat-sidenav #drawer class="sidenav" fixedInViewport
+                [mode]="isSmallScreen ? 'over' : 'side'"
+                [opened]="!isSmallScreen">
+
+        <mat-nav-list>
+        <a mat-list-item routerLink="/dashboard" routerLinkActive="active-link" (click)="closeIfMobile()">
+            <mat-icon>dashboard</mat-icon>
+            <span>Dashboard</span>
+        </a>
+        <a mat-list-item routerLink="/peliculas" routerLinkActive="active-link" (click)="closeIfMobile()">
+            <mat-icon>movie</mat-icon>
+            <span>Películas</span>
+        </a>
+        <a mat-list-item routerLink="/salas" routerLinkActive="active-link" (click)="closeIfMobile()">
+            <mat-icon>theaters</mat-icon>
+            <span>Salas</span>
+        </a>
+        <a mat-list-item routerLink="/asignaciones" routerLinkActive="active-link" (click)="closeIfMobile()">
+            <mat-icon>assignment</mat-icon>
+            <span>Asignaciones</span>
+        </a>
+        <a mat-list-item (click)="logout()">
+            <mat-icon>logout</mat-icon>
+            <span>Salir</span>
+        </a>
+        </mat-nav-list>
+    </mat-sidenav>
+
+    <mat-sidenav-content>
+        <mat-toolbar color="primary">
+        <button mat-icon-button (click)="drawer.toggle()" *ngIf="isSmallScreen" aria-label="Toggle menu">
+            <mat-icon>menu</mat-icon>
+        </button>
+        <span>Gestión Cine</span>
+        </mat-toolbar>
+
+        <div class="contenido-principal">
+        <router-outlet></router-outlet>
+        </div>
+    </mat-sidenav-content>
+</mat-sidenav-container>

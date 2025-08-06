@@ -1,0 +1,28 @@
+<div class="contenedor-formulario">
+    <h2>{{ esEdicion ? 'Editar Película' : 'Registrar Película' }}</h2>
+
+    <form [formGroup]="formularioPelicula" (ngSubmit)="guardar()">
+        <mat-form-field appearance="fill" class="campo-formulario">
+        <mat-label>Nombre de la película</mat-label>
+        <input matInput formControlName="nombre" />
+        <mat-error *ngIf="formularioPelicula.get('nombre')?.invalid">
+            El nombre es obligatorio.
+        </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="campo-formulario">
+        <mat-label>Duración</mat-label>
+        <input matInput formControlName="duracion" placeholder="Ej: 2h 30m" />
+        <mat-error *ngIf="formularioPelicula.get('duracion')?.invalid">
+            La duración es obligatoria.
+        </mat-error>
+        </mat-form-field>
+
+        <div class="botones-formulario">
+        <button mat-raised-button color="primary" type="submit">
+            {{ esEdicion ? 'Actualizar' : 'Guardar' }}
+        </button>
+        <button mat-raised-button color="warn" type="button" (click)="cancelar()">Cancelar</button>
+        </div>
+    </form>
+</div>
